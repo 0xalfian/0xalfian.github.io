@@ -212,6 +212,56 @@ footer{margin-top:80px;border-top:1px solid var(--line);background:rgba(4,11,23,
 .reveal{min-width:0}
 .reveal.in{opacity:1;transform:none}
 
+/* detail repo */
+.card{cursor:pointer}
+.card:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-bg{position:absolute;inset:0;background:rgba(3,8,17,.78);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .24s}
+.modal.open .modal-bg{opacity:1}
+.sheet{position:relative;width:min(860px,100%);max-height:min(92vh,92dvh);overflow:auto;overscroll-behavior:contain;
+  display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid rgba(103,232,249,.35);border-radius:26px;
+  background:linear-gradient(160deg,#10223c,#081426);box-shadow:0 40px 100px rgba(0,0,0,.65);
+  opacity:0;transform:translateY(28px) scale(.94);transition:transform .42s cubic-bezier(.18,1.28,.3,1),opacity .2s}
+.modal.open .sheet{opacity:1;transform:none}
+.sheet-cover{background:#050d1a}
+.sheet-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.sheet-body{padding:32px 34px 34px}
+.sheet-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;padding-right:48px}
+.sheet-meta .m-ep{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--cyan2);
+  border:1px solid rgba(103,232,249,.45);padding:5px 11px;border-radius:999px}
+.sheet-meta .m-cat{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.sheet-meta .m-st{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted)}
+.sheet-meta .m-st i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.sheet-meta .m-st.live{color:var(--teal)}
+.sheet-meta .m-st.live i{background:var(--teal);box-shadow:0 0 9px var(--teal)}
+.sheet h3{margin:0 0 10px;font-size:32px;letter-spacing:-.03em;line-height:1.1;padding-right:40px}
+.sheet .m-desc{margin:0;color:var(--muted);font-size:16px}
+.sheet h4{margin:22px 0 6px;font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.09em;color:var(--cyan)}
+.sheet .m-note-h{color:var(--gold)}
+.sheet .m-how,.sheet .m-note{margin:0;color:var(--muted);font-size:15px}
+.sheet .m-actions{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sheet .m-wait{color:var(--faint);font-size:14px;font-weight:600}
+.sheet [hidden]{display:none!important}
+.m-close{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;border:1px solid rgba(132,214,234,.45);background:rgba(7,18,34,.9);color:var(--ink)}
+.m-close:hover{border-color:var(--cyan);color:var(--cyan2)}
+body.locked{overflow:hidden}
+
+/* kontak */
+.kontak{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center;
+  border:1px solid var(--line);border-radius:28px;padding:44px;
+  background:radial-gradient(520px 340px at 88% 12%,rgba(56,150,190,.10),transparent 65%),linear-gradient(160deg,#0f2038,#0a1729)}
+.kontak p{color:var(--muted);font-size:16.5px;max-width:32em;margin:0}
+.kontak p b{color:var(--ink)}
+.kontak .jenis{margin:20px 0 0;padding:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap}
+.kontak .jenis li{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--cyan2);
+  border:1px solid rgba(103,232,249,.35);background:rgba(34,211,238,.06);padding:7px 13px;border-radius:999px}
+.kontak-btns{display:grid;gap:12px}
+.kontak-btns .btn{justify-content:center;min-height:56px;font-size:16px;overflow-wrap:anywhere;text-align:center}
+.kontak-btns .alamat{margin:2px 0 0;text-align:center;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--faint);overflow-wrap:anywhere}
+
 @media(max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);gap:46px;padding:34px 0 46px}
   .stage{order:-1;margin-top:14px}
@@ -238,6 +288,16 @@ footer{margin-top:80px;border-top:1px solid var(--line);background:rgba(4,11,23,
   section{padding-top:54px}
   .nav-links a{padding:9px 10px;font-size:13.5px}
 }
+@media(max-width:700px){
+  .modal{padding:12px;align-items:end}
+  .sheet{grid-template-columns:minmax(0,1fr);max-height:min(94vh,94dvh)}
+  .sheet-cover{display:grid;place-items:center;padding-top:16px}
+  .sheet-cover img{width:auto;height:min(30vh,300px);border-radius:16px;object-fit:contain}
+  .sheet-body{padding:20px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sheet h3{font-size:26px}
+  .sheet-meta{padding-right:0}
+  .kontak{grid-template-columns:minmax(0,1fr);padding:30px 22px;gap:28px}
+}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -256,6 +316,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);background:rgba(4,11,23,
     <div class="nav-links">
       <a href="#katalog">Katalog Repo</a>
       <a class="hide-s" href="#tentang">Tentang</a>
+      <a class="hide-s" href="#kontak">Kerja Sama</a>
       <a class="cta" href="#ebook">Ebook</a>
     </div>
   </div>
@@ -451,7 +512,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);background:rgba(4,11,23,
     <div class="sec-head reveal">
       <span class="mono">// KATALOG</span>
       <h2>Semua repo yang sudah dibahas</h2>
-      <p>Cari berdasarkan masalahmu — “PDF”, “foto”, “password”, “AI” — atau saring per kategori. Episode 1–15 sudah tayang di Instagram, sisanya antre tayang dua kali sehari.</p>
+      <p>Cari berdasarkan masalahmu — “PDF”, “foto”, “password”, “AI” — atau saring per kategori. Episode 1–15 sudah tayang di Instagram, sisanya antre tayang dua kali sehari. Ketuk kartunya untuk melihat penjelasan dan catatan jujurnya.</p>
     </div>
     <div class="tools">
       <label class="search">
@@ -552,6 +613,60 @@ footer{margin-top:80px;border-top:1px solid var(--line);background:rgba(4,11,23,
       </figure>
     </div>
   </section>
+
+  <!-- KONTAK / KERJA SAMA -->
+  <section id="kontak">
+    <div class="kontak reveal">
+      <div>
+        <span class="mono" style="color:var(--cyan);font-size:12.5px;font-weight:700;letter-spacing:.1em">// KERJA SAMA</span>
+        <h2>Punya repo atau produk yang mau dibahas?</h2>
+        <p>0xalfian terbuka untuk <b>endorsement, kolaborasi, dan ulasan repo</b> — selama produknya memang berguna dan bisa dibahas apa adanya, termasuk catatan jujurnya. Ceritakan singkat kebutuhanmu lewat email, nanti kubalas dari sana.</p>
+        <ul class="jenis">
+          <li>Endorsement</li>
+          <li>Kolaborasi</li>
+          <li>Ulasan repo</li>
+        </ul>
+      </div>
+      <div class="kontak-btns">
+        <a class="btn btn-main" href="mailto:0xalfian.official@gmail.com?subject=Kerja%20sama%200xalfian">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          Kirim email kerja sama</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/0xalfian_/" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+          Instagram @0xalfian_</a>
+        <p class="alamat">0xalfian.official@gmail.com</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DETAIL REPO -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <button class="m-close" id="mClose" type="button" aria-label="Tutup detail repo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="sheet-cover"><img id="mCover" alt=""></div>
+    <div class="sheet-body">
+      <div class="sheet-meta">
+        <span class="m-ep" id="mEp"></span>
+        <span class="m-cat" id="mCat"></span>
+        <span class="m-st" id="mStatus"><i></i><span id="mStatusText"></span></span>
+      </div>
+      <h3 id="mName"></h3>
+      <p class="m-desc" id="mDesc"></p>
+      <h4>CARA PASANG SINGKAT</h4>
+      <p class="m-how" id="mHow"></p>
+      <h4 class="m-note-h">CATATAN JUJUR</h4>
+      <p class="m-note" id="mNote"></p>
+      <div class="m-actions">
+        <a class="btn btn-main" id="mWatch" href="https://www.instagram.com/0xalfian_/" target="_blank" rel="noopener">Tonton di Instagram
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <span class="m-wait" id="mWait" hidden>Videonya masih antre tayang — tautannya muncul di sini begitu episode ini terbit.</span>
+      </div>
+    </div>
+  </div>
 </div>
 
 <footer>
@@ -637,6 +752,100 @@ function render(){
   REPOS.forEach(function(r){if(cards[r[0]])cards[r[0]].hidden=!show[r[0]]});
 }
 render();
+
+/* ============ detail per repo (isi dari naskah/caption episodenya) ============ */
+/* ep: [penjelasan manfaat, cara pasang singkat, catatan jujur] */
+var DETAILS={
+1:["Pengunduh video open source dari lebih dari seribu website — YouTube, TikTok, Instagram, X, dan banyak lagi. Cukup tempel link-nya: mau audionya saja bisa, subtitle sekalian bisa, satu playlist penuh pun turun dalam sekali perintah.","pip install yt-dlp, lalu jalankan yt-dlp diikuti link videonya.","Dijalankan lewat perintah di terminal, bukan aplikasi tinggal klik — perlu berani menyentuh terminal dulu."],
+2:["Menjalankan model AI seperti Llama, Qwen, dan Gemma langsung di laptopmu. Sekali modelnya terunduh, internet boleh mati — AI-nya tetap jalan dan datamu tidak ke mana-mana.","Pasang dari ollama.com, lalu ketik: ollama run llama3.1","Makin besar modelnya, makin besar RAM yang dibutuhkan."],
+3:["AI open source dari OpenAI yang mendengarkan audio lalu menuliskannya jadi teks dalam hampir seratus bahasa, termasuk Bahasa Indonesia. Video langsung punya subtitle, podcast jadi transkrip, rekaman rapat jadi catatan — semua diproses di perangkatmu sendiri.","pip install faster-whisper","Makin besar modelnya, makin akurat, tapi makin berat juga."],
+4:["Alat otomasi visual: susun alur kerja dengan menyeret blok-blok, tanpa harus jago coding. Email masuk otomatis tercatat di spreadsheet, pesanan baru jadi notifikasi Telegram, laporan harian terkirim sendiri tiap pagi. Terhubung ke ratusan aplikasi, dan servernya punyamu.","Jalankan dengan Docker, buka di browser, mulai susun alur pertamamu.","n8n gratis untuk dipakai sendiri, tapi lisensinya fair-code, bukan open source murni."],
+5:["Gabung PDF, pisah halaman, kompres, ubah jadi Word atau gambar, tanda tangan, kasih password — puluhan alat dalam satu tempat. File-mu tidak dikirim ke server siapa pun; dokumen pentingmu tetap privat.","Jalankan dengan Docker, buka di browser, alat PDF lengkapmu siap dipakai.","Perlu dipasang sekali di awal, tidak seinstan buka website."],
+6:["Galeri foto dan video open source di servermu sendiri. Foto dari HP ter-backup otomatis, timeline rapi, album, dan pencarian pintar — ketik “pantai” atau “kucing”, AI-nya yang menemukan. Ada pengenalan wajah juga, tanpa biaya langganan.","Jalankan dengan Docker, sambungkan aplikasi HP-nya, selesai.","Kamu butuh komputer atau server kecil yang selalu menyala."],
+7:["Seperti AirDrop, tapi untuk semua: Android, iPhone, Windows, Mac, dan Linux. Foto, video, dan dokumen besar terkirim langsung antar perangkat lewat Wi-Fi lokal — tanpa internet, tanpa akun, tanpa upload ke server siapa pun.","Pasang di kedua perangkat, buka aplikasinya, pilih file, ketuk nama perangkat tujuan.","Kedua perangkat harus terhubung ke Wi-Fi yang sama."],
+8:["Server password manager open source yang kompatibel dengan aplikasi Bitwarden. Semua password terenkripsi, kamu cukup ingat satu password utama. Fitur premiumnya gratis semua: kode OTP, lampiran, berbagi password dengan keluarga — dan brankasnya di servermu sendiri.","Jalankan dengan Docker, sambungkan aplikasi Bitwarden di HP dan browser.","Backup servernya tanggung jawabmu — jangan sampai hilang."],
+9:["Server media open source: koleksi film, serial, musik, dan fotomu tersusun rapi lengkap dengan poster dan sinopsis, lalu bisa ditonton dari TV, HP, dan browser. Tanpa langganan, tanpa iklan, dan koleksimu tidak hilang karena lisensi berubah.","Jalankan dengan Docker, arahkan ke folder film-mu, bioskop pribadimu siap dibuka.","Filmnya kamu sediakan sendiri secara legal, dan servernya harus menyala saat menonton."],
+10:["Pemblokir iklan dan pelacak open source di level jaringan. Sekali pasang, semua perangkat di rumahmu terlindungi — HP, laptop, sampai smart TV — tanpa pasang aplikasi satu per satu.","Jalankan dengan Docker di komputer atau Raspberry Pi, lalu arahkan DNS router-mu ke sana.","Perangkatnya harus menyala terus, dan iklan di dalam aplikasi seperti YouTube tidak ikut terblokir."],
+11:["Sistem arsip dokumen open source: scan atau upload dokumenmu, teksnya dibaca otomatis dengan OCR, lalu tersusun rapi dengan label dan kategori. Butuh KTP, tagihan, atau kontrak lama? Ketik kata kuncinya, langsung ketemu.","Jalankan dengan Docker, buka di browser, mulai pindai dokumen pertamamu.","Perlu server yang menyala, dan hasil OCR tergantung kualitas scan-nya."],
+12:["Alat pantau server open source yang memeriksa website dan layananmu tiap menit. Begitu ada yang down, notifikasi langsung masuk ke Telegram, Discord, atau email-mu. Ada halaman status publik juga, tanpa batas jumlah pantauan.","Satu perintah Docker, buka di browser, tambahkan website-mu.","Alat pantainya harus menyala terus di perangkat terpisah."],
+13:["Sinkronisasi file open source antar perangkatmu langsung: folder di laptop otomatis sama dengan folder di HP dan komputer lain, terenkripsi, tanpa server perusahaan di tengahnya.","Pasang di tiap perangkat, sambungkan dengan kode perangkat, pilih foldernya.","Perangkat harus online untuk sinkron, dan ini bukan backup — file terhapus ikut terhapus di mana-mana."],
+14:["Aplikasi resep dan perencana menu open source: tempel link resep dari internet, bahan dan langkahnya tersimpan rapi otomatis. Susun menu seminggu di kalender, daftar belanjanya dibuatkan sendiri.","Jalankan dengan Docker, buka di browser, impor resep pertamamu.","Perlu server sendiri, dan impor dari sebagian situs kadang perlu dirapikan manual."],
+15:["Pusat kendali rumah pintar open source: ribuan perangkat dari berbagai merek dalam satu aplikasi — lampu, AC, kunci pintu, sensor, kamera. Buat otomasi sesukamu, semuanya berjalan lokal di rumahmu, bukan di cloud perusahaan.","Jalankan di Raspberry Pi atau mini PC, buka di browser, perangkatmu terdeteksi otomatis.","Perlu perangkat yang menyala terus dan peralatan pintar yang kompatibel."],
+16:["Cloud pribadimu sendiri: menyinkronkan berkas, foto, kalender, kontak, dan catatan ke semua perangkatmu. Berbagi tautan, edit dokumen bersama, kapasitas sebesar penyimpanan servermu — tanpa biaya langganan.","Pemasangannya menggunakan Docker, lalu sambungkan aplikasi teleponnya.","Server dan pencadangan data menjadi tanggung jawabmu sendiri."],
+17:["Aplikasi anggaran pribadi yang privat: atur pos belanja, catat pemasukan dan pengeluaran, lalu lihat laporan arus uang secara terperinci. Data tinggal di perangkatmu, tanpa langganan.","Pemasangannya menggunakan Docker, lalu buat anggaran pertamamu.","Sinkronisasi memerlukan server sendiri, dan transaksi awal perlu diimpor atau dicatat manual."],
+18:["Dashboard visual untuk Docker: jalankan, hentikan, dan pantau container melalui antarmuka web yang jelas. Log, volume, dan jaringan terlihat dalam satu tempat, jadi kesalahan lebih cepat ditemukan.","Cukup satu container Docker, lalu buka dashboard-nya di browser.","Versi komunitasnya gratis, fitur bisnis berbayar, dan pemahaman dasar Docker tetap diperlukan."],
+19:["Pengawasan video dengan kecerdasan buatan lokal: mendeteksi orang, kendaraan, dan hewan langsung di server rumahmu, lalu mengirim peringatan beserta cuplikan kejadiannya. Video keluarga tidak dikirim ke cloud perusahaan.","Berjalan dengan Docker dan terhubung ke kamera IP yang kompatibel.","Deteksi AI cukup berat — hasil terbaik memakai akselerator Coral atau GPU."],
+20:["Wiki yang tersusun seperti buku: dokumentasi diorganisasi dalam rak, buku, bab, dan halaman, sehingga panduan kerja mudah dicari dan dibaca. Tim baru belajar lebih cepat, prosedur tidak hilang.","Pemasangannya menggunakan Docker, lalu kamu bisa langsung menulis dokumentasi pertama.","Memerlukan server sendiri dan lebih cocok untuk dokumentasi terstruktur, bukan catatan cepat harian."],
+21:["Aplikasi catatan open source dengan format markdown, daftar tugas, dan lampiran. Catatan tersinkron antar perangkat dengan enkripsi ujung-ke-ujung, sehingga hanya kamu yang dapat membacanya.","Cukup unduh aplikasinya, lalu aktifkan sinkronisasi terenkripsi.","Sinkronisasi gratis memakai layanan pihak ketiga atau server sendiri, dan tampilannya sederhana."],
+22:["Mesin pencari meta yang privat: menggabungkan hasil dari berbagai mesin pencari, lalu menampilkannya tanpa pelacakan dan tanpa profil pengguna. Riwayat pencarian tetap menjadi milikmu.","Dapat dipasang menggunakan Docker di servermu sendiri.","Hasilnya berasal dari mesin pencari lain, dan instance publik dapat terasa lambat."],
+23:["Server ebook pribadi: koleksimu tampil bersih lengkap dengan sampul, penulis, dan kategori. Baca dari browser atau telepon, lanjutkan halaman terakhir, unduh ke perangkat baca.","Pemasangannya menggunakan Docker dan terhubung ke pustaka Calibre-mu.","Ebook harus kamu sediakan sendiri secara legal, dan server perlu menyala."],
+24:["Server audiobook pribadi: mengatur koleksi audiobook dan podcast-mu, mengingat posisi terakhir, dan menyinkronkannya ke semua perangkat. Lanjutkan bab yang sama di telepon, tablet, atau browser.","Pemasangannya menggunakan Docker di servermu sendiri.","Koleksi audio harus kamu sediakan sendiri, dan server perlu menyala."],
+25:["Server musik pribadi yang ringan: koleksi musikmu jadi layanan streaming pribadi, lengkap dengan album, daftar putar, dan pencarian cepat. Putar dari browser atau aplikasi telepon.","Pemasangannya menggunakan Docker dan berjalan ringan di server kecil.","Musiknya berasal dari koleksimu sendiri — tidak ada katalog streaming."],
+26:["Server bacaan pribadi: mengatur komik, manga, dan ebook dengan sampul, seri, dan penanda halaman terakhir. Baca dari browser atau telepon dan lanjutkan bab terakhir.","Pemasangannya menggunakan Docker di servermu sendiri.","Koleksi harus kamu sediakan sendiri secara legal, dan server perlu menyala."],
+27:["Pengarsip tautan pribadi: menyimpan bookmark sekaligus mengarsipkan isi halamannya, lengkap dengan label dan koleksi. Saat tautan aslinya mati, salinan arsipnya tetap dapat dibuka.","Pemasangannya menggunakan Docker di servermu sendiri.","Memerlukan server sendiri, dan arsip halaman dapat memakan ruang penyimpanan."],
+28:["Pembaca RSS pribadi: mengumpulkan artikel terbaru dari situs yang kamu ikuti dalam satu tempat rapi, tanpa iklan dan tanpa urutan algoritma. Baca sesuai urutan waktu dan tandai yang penting.","Pemasangannya menggunakan Docker di servermu sendiri.","Memerlukan server sendiri, dan situs tanpa RSS tidak dapat diikuti."],
+29:["Aplikasi baca-nanti yang bersih: menyimpan artikel dari web, membersihkan tampilannya dari iklan dan pop-up, lalu menyajikannya dalam mode baca nyaman di telepon maupun tablet.","Pemasangannya menggunakan Docker di servermu sendiri.","Memerlukan server sendiri, dan sebagian situs berbayar tidak dapat diambil."],
+30:["Pengelola stok rumah tangga: mencatat stok dapur, tanggal kedaluwarsa, dan daftar belanja dalam satu tempat. Terima pengingat sebelum bahan terbuang, belanja lebih tepat.","Pemasangannya menggunakan Docker di servermu sendiri.","Manfaatnya bergantung pada kerajinan mencatat stok, dan Grocy memerlukan server sendiri."],
+31:["Aplikasi YouTube open source untuk Android: tanpa iklan, putar di latar belakang, unduh video dan audio, tanpa login akun Google. Riwayat tontonanmu tidak dikirim ke mana-mana.","Unduh dari F-Droid atau situs resmi NewPipe, lalu pasang seperti aplikasi biasa.","NewPipe tidak ada di Play Store, dan tanpa login rekomendasi serta komentar tidak selengkap aplikasi resmi."],
+32:["AI yang menjawab langsung di HP, bahkan saat mode pesawat menyala. Tanpa akun, tanpa langganan, dan pertanyaanmu tidak dikirim ke server.","Unduh PocketPal, pilih model kecil, lalu tanya offline.","Tidak sepintar versi cloud, dan HP RAM kecil bisa lambat."],
+33:["Terminal Linux open source yang berjalan langsung di Android, tanpa root. Pasang Python, Git, dan Node.js langsung dari HP, belajar coding dan kelola server lewat SSH tanpa membeli laptop dulu.","Unduh Termux dari F-Droid, jalankan pkg update, lalu pkg install python git.","Jangan ambil versi Play Store karena sudah lama tidak diperbarui. Layar HP sempit, sebagian program Linux tidak berjalan sempurna, dan baterai lebih boros."],
+34:["Menghapus data tersembunyi foto sebelum dibagikan. Foto HP menyimpan EXIF — lokasi GPS dan waktu; seret foto ke ExifCleaner, data tersembunyi terhapus, tanpa diunggah ke server.","Unduh dari GitHub, seret file-nya, lalu bagikan dengan aman.","Simpan salinan asli dulu, dan penghapusan metadata PDF tidak selalu tuntas."]
+};
+var modal=document.getElementById("modal"), lastFocus=null, closeTimer=null;
+function openDetail(card){
+  var ep=+card.getAttribute("data-ep"), repo=null;
+  REPOS.forEach(function(r){if(r[0]===ep)repo=r});
+  if(!repo||!DETAILS[ep])return;
+  var d=DETAILS[ep], cover=card.querySelector(".thumb img"), link=card.querySelector("a.go");
+  var mCover=document.getElementById("mCover");
+  /* pakai ulang sampul kartu apa adanya, supaya ekspor satu file tetap utuh */
+  mCover.src=cover.currentSrc||cover.src; mCover.alt=cover.alt;
+  document.getElementById("mEp").textContent="EP "+(ep<10?"0":"")+ep+" · Episode "+ep;
+  document.getElementById("mCat").textContent=repo[2];
+  document.getElementById("mName").textContent=repo[1];
+  document.getElementById("mDesc").textContent=d[0];
+  document.getElementById("mHow").textContent=d[1];
+  document.getElementById("mNote").textContent=d[2];
+  var st=document.getElementById("mStatus"), watch=document.getElementById("mWatch"), wait=document.getElementById("mWait");
+  if(link){
+    st.classList.add("live");
+    document.getElementById("mStatusText").textContent="Sudah tayang";
+    watch.href=link.href; watch.hidden=false; wait.hidden=true;
+  }else{
+    st.classList.remove("live");
+    document.getElementById("mStatusText").textContent="Antre tayang";
+    watch.hidden=true; wait.hidden=false;
+  }
+  lastFocus=document.activeElement;
+  clearTimeout(closeTimer);
+  modal.hidden=false; document.body.classList.add("locked");
+  modal.querySelector(".sheet").scrollTop=0;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){modal.classList.add("open")})});
+  document.getElementById("mClose").focus();
+}
+function closeDetail(){
+  if(modal.hidden)return;
+  modal.classList.remove("open"); document.body.classList.remove("locked");
+  closeTimer=setTimeout(function(){modal.hidden=true},240);
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+grid.querySelectorAll(".card").forEach(function(card){
+  var name=card.querySelector("h3").textContent;
+  card.setAttribute("tabindex","0");
+  card.setAttribute("role","button");
+  card.setAttribute("aria-haspopup","dialog");
+  card.setAttribute("aria-label","Lihat detail "+name);
+  card.addEventListener("click",function(e){
+    if(e.target.closest("a"))return; /* tautan Instagram di kartu tetap jalan sendiri */
+    openDetail(card);
+  });
+  card.addEventListener("keydown",function(e){
+    if((e.key==="Enter"||e.key===" ")&&e.target===card){e.preventDefault();openDetail(card)}
+  });
+});
+document.getElementById("mClose").addEventListener("click",closeDetail);
+document.getElementById("modalBg").addEventListener("click",closeDetail);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail()});
 
 /* reveal */
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
