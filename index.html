@@ -129,7 +129,7 @@
   .card .desc{font-size:14px; line-height:1.45; color:var(--gray); flex:1}
   .status{margin-top:14px; font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px}
   .status::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
-  .status.tayang{color:var(--green)}
+  .status.tayang{color:var(--green)} a.status{text-decoration:none} a.status:hover{text-decoration:underline}
   .status.antre{color:var(--orange)}
   .empty{display:none; text-align:center; padding:64px 20px; color:var(--gray); font-size:17px}
   .empty.show{display:block}
@@ -263,7 +263,7 @@
   <section class="stats" aria-label="Ringkasan">
     <div class="wrap stats-grid">
       <div class="stat reveal"><b>34</b><span>repo gratis dibahas</span></div>
-      <div class="stat reveal"><b>20</b><span>video sudah tayang</span></div>
+      <div class="stat reveal"><b>21</b><span>video sudah tayang</span></div>
       <div class="stat reveal"><b>Rp0</b><span>biaya langganan</span></div>
     </div>
   </section>
@@ -388,16 +388,26 @@ var filter = 'semua';
 
 function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 
+
+var REELS = {
+  16: 'https://www.instagram.com/reel/Dg62ba1pNGO/',
+  17: 'https://www.instagram.com/reel/Dg7gvkszKer/',
+  18: 'https://www.instagram.com/reel/Dg9Zld6poEh/',
+  19: 'https://www.instagram.com/reel/Dg-FZFJw-to/',
+  20: 'https://www.instagram.com/reel/Dg_2iEyTrMY/',
+  21: 'https://www.instagram.com/reel/DhAme28OUiQ/'
+};
+
 function render(){
   var q = input.value.trim().toLowerCase();
   var rows = EPISODES.filter(function(e){
-    var status = e[0] <= 20 ? 'tayang' : 'antre';
+    var status = e[0] <= 21 ? 'tayang' : 'antre';
     if (filter !== 'semua' && filter !== status) return false;
     if (!q) return true;
     return (e[1] + ' ' + e[2] + ' ' + e[3] + ' episode ' + e[0]).toLowerCase().indexOf(q) !== -1;
   });
   grid.innerHTML = rows.map(function(e){
-    var tayang = e[0] <= 20;
+    var tayang = e[0] <= 21;
     var num = (e[0] < 10 ? '0' : '') + e[0];
     return '<article class="card">' +
       '<img class="cover" src="' + (COVERS[num]||'') + '" alt="Sampul episode ' + e[0] + ': ' + esc(e[1]) + '" loading="lazy">' +
@@ -405,7 +415,7 @@ function render(){
         '<p class="meta">EP ' + num + ' · ' + esc(e[2]) + '</p>' +
         '<h3>' + esc(e[1]) + '</h3>' +
         '<p class="desc">' + esc(e[3]) + '</p>' +
-        '<p class="status ' + (tayang ? 'tayang' : 'antre') + '">' + (tayang ? 'Tayang' : 'Antre tayang') + '</p>' +
+        (tayang ? '<a class="status tayang" href="' + (REELS[e[0]] || 'https://www.instagram.com/0xalfian_/') + '" target="_blank" rel="noopener">Tayang \u00b7 Tonton di Instagram</a>' : '<p class="status antre">Antre tayang</p>') +
       '</div></article>';
   }).join('');
   empty.classList.toggle('show', rows.length === 0);
