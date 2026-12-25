@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.png" alt="0xalfian — Repo GitHub Gratis Setiap Hari" width="100%">
+  <img src="banner.gif" alt="0xalfian — Repo GitHub Gratis Setiap Hari" width="100%">
 </p>
 
 <h1 align="center">0xalfian</h1>
