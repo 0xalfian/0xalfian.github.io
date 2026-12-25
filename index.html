@@ -727,5 +727,44 @@ if (reduced || !('IntersectionObserver' in window)) {
   }
 })();
 </script>
+
+<script>
+/* Bunyi kasir checkout: WebAudio, tanpa file eksternal */
+(function(){
+  var ctx=null;
+  function chaChing(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) return;
+      ctx=ctx||new AC();
+      if(ctx.state==='suspended') ctx.resume();
+      var t=ctx.currentTime;
+      // Klik mekanik kasir
+      var len=Math.floor(ctx.sampleRate*0.045);
+      var buf=ctx.createBuffer(1,len,ctx.sampleRate);
+      var d=buf.getChannelData(0);
+      for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+      var noise=ctx.createBufferSource(); noise.buffer=buf;
+      var nf=ctx.createBiquadFilter(); nf.type='highpass'; nf.frequency.value=1800;
+      var ng=ctx.createGain(); ng.gain.setValueAtTime(0.12,t); ng.gain.exponentialRampToValueAtTime(0.001,t+0.05);
+      noise.connect(nf); nf.connect(ng); ng.connect(ctx.destination); noise.start(t);
+      // Denting "cha-ching"
+      [[1318.5,0,0.16],[1760,0.07,0.22],[2637,0.14,0.34]].forEach(function(n){
+        var o=ctx.createOscillator(), g=ctx.createGain();
+        o.type='triangle'; o.frequency.value=n[0];
+        g.gain.setValueAtTime(0.0001,t+n[1]);
+        g.gain.exponentialRampToValueAtTime(0.16,t+n[1]+0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+n[1]+n[2]);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t+n[1]); o.stop(t+n[1]+n[2]+0.02);
+      });
+    }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="lynk.id"], .ebook-buy, .btn-lynk');
+    if(a) chaChing(); // tanpa preventDefault: navigasi tetap jalan
+  },true);
+})();
+</script>
 </body>
 </html>
