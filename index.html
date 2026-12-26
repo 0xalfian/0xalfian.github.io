@@ -407,8 +407,8 @@
 
   <section class="stats" aria-label="Ringkasan">
     <div class="wrap stats-grid">
-      <div class="stat reveal"><b>34</b><span>repo gratis dibahas</span></div>
-      <div class="stat reveal"><b>34</b><span>video sudah tayang</span></div>
+      <div class="stat reveal"><b>35</b><span>repo gratis dibahas</span></div>
+      <div class="stat reveal"><b>35</b><span>video sudah tayang</span></div>
       <div class="stat reveal"><b>13</b><span>produk digital di Lynk.id</span></div>
       <div class="stat reveal"><b>Rp0</b><span>biaya langganan</span></div>
     </div>
@@ -696,19 +696,20 @@ var REELS = {
   31: 'https://www.instagram.com/reel/DhPUe6DuDtH/',
   32: 'https://www.instagram.com/reel/DhQEhabOQUU/',
   35: 'https://www.instagram.com/reel/DhVVgnovntb/',
-  36: 'https://www.instagram.com/reel/DhXLKEBO-Dw/'
+  36: 'https://www.instagram.com/reel/DhXLKEBO-Dw/',
+  37: 'https://www.instagram.com/reel/DhZtsIHP505/'
 };
 
 function render(){
   var q = input.value.trim().toLowerCase();
   var rows = EPISODES.filter(function(e){
-    var status = (e[0] <= 32 || e[0] === 35 || e[0] === 36) ? 'tayang' : 'antre';
+    var status = (e[0] <= 32 || e[0] === 35 || e[0] === 36 || e[0] === 37) ? 'tayang' : 'antre';
     if (filter !== 'semua' && filter !== status) return false;
     if (!q) return true;
     return (e[1] + ' ' + e[2] + ' ' + e[3] + ' episode ' + e[0]).toLowerCase().indexOf(q) !== -1;
   });
   grid.innerHTML = rows.map(function(e){
-    var tayang = (e[0] <= 32 || e[0] === 35 || e[0] === 36);
+    var tayang = (e[0] <= 32 || e[0] === 35 || e[0] === 36 || e[0] === 37);
     var num = (e[0] < 10 ? '0' : '') + e[0];
     return '<article class="card reveal">' +
       '<img class="cover" src="' + (COVERS[num]||'') + '" alt="Sampul episode ' + e[0] + ': ' + esc(e[1]) + '" loading="lazy">' +
