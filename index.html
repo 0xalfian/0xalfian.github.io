@@ -870,8 +870,14 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }catch(e){}
   }
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href*="lynk.id"], .ebook-buy, .btn-lynk');
-    if(a) chaChing(); // tanpa preventDefault: navigasi tetap jalan
+    var a=e.target.closest&&e.target.closest('a[href*="lynk.id"], a[href*="gumroad.com"], .ebook-buy, .btn-lynk');
+    if(!a) return;
+    chaChing();
+    if(a.target==='_blank'){
+      e.preventDefault();
+      var url=a.href;
+      setTimeout(function(){ window.open(url,'_blank','noopener'); },450);
+    }
   },true);
 })();
 </script>
