@@ -870,7 +870,7 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }catch(e){}
   }
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href*="lynk.id"], a[href*="gumroad.com"], .ebook-buy, .btn-lynk, nav a, .mobile-menu a, #mobileMenu a, #burger');
+    var a=e.target.closest&&e.target.closest('a[href*="lynk.id"], a[href*="gumroad.com"], .ebook-buy, .btn-lynk, nav a, .mobile-menu a, #mobileMenu a, #burger, button, select, input[type=checkbox], input[type=radio], .chip, .filter-btn, [role=button]');
     if(!a) return;
     chaChing();
     if(a.target==='_blank'){
